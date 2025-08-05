@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+<style>
+body{display:flex;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(135deg,#43cea2,#185a9d);font-family:Arial}
+.container{background:#fff;padding:30px;border-radius:10px;width:100%;max-width:400px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+h2{text-align:center;margin-bottom:20px;color:#333}
+form{display:flex;flex-direction:column}
+input{margin-bottom:15px;padding:12px;border-radius:6px;border:1px solid #ccc}
+button{padding:12px;background:linear-gradient(135deg,#43cea2,#185a9d);color:#fff;border:none;border-radius:6px;cursor:pointer}
+button:hover{background:linear-gradient(135deg,#185a9d,#43cea2)}
+a{text-align:center;margin-top:10px;color:#185a9d;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Register</h2>
+<form onsubmit="registerUser(event)">
+  <input type="email" id="regEmail" placeholder="Email" required>
+  <input type="password" id="regPassword" placeholder="Password" required>
+  <button type="submit">Register</button>
+  <a href="index.html">Already have an account? Login</a>
+</form>
+</div>
+
+<script>
+const adminEmail = "admin@example.com";
+
+function registerUser(e) {
+  e.preventDefault();
+  let email = document.getElementById("regEmail").value;
+  let password = document.getElementById("regPassword").value;
+
+  if (email.toLowerCase() === adminEmail.toLowerCase()) {
+    alert("You cannot register with the admin email!");
+    return;
+  }
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+  if (users.some(u => u.email === email)) {
+    alert("Email already registered!");
+    return;
+  }
+
+  users.push({ email, password });
+  localStorage.setItem("users", JSON.stringify(users));
+  alert("Registration successful! Please login.");
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
